@@ -28,3 +28,7 @@ Requires [Bun](https://bun.sh).
 bun install
 bun run dev     # start the app
 bun run test    # run the tests
+```
+
+The n8n connection needs two server settings, `N8N_BASE_URL` and
+`N8N_ACCESS_KEY`. Without them the page loads, but live n8n data won't.
