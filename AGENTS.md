@@ -61,6 +61,7 @@ Built with Lovable; every Lovable change is committed to this repo, and pushes t
 - Personas (Viewing as…) only change what's shown. They are not real security.
 
 **n8n and secrets**
+- Owner-approved Reporting Manager link defaults live in `SHARED_RM_LINKS` in the prototype; seed and migrate missing fields on load so these links do not depend on one browser. Preserve explicit local edits and removals.
 - The page talks to n8n only through the proxy `src/routes/api/public/n8n.$.ts`.
   It sits under `/api/public/` because hosted deployments require login for other
   `/api/` routes.

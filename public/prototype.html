@@ -233,6 +233,7 @@ blockquote{margin:6px 0 0;padding:8px 10px;border-left:2px solid var(--line);col
 <script>
 (function(){
   var KEY='launchpad-proto-v3';
+  var SHARED_RM_LINKS={prototype:'https://claude.ai/public/artifacts/e3702f11-373f-4178-9870-e24c28b4c6a2',miro:'https://miro.com/app/board/uXjVEdXhX1o=/'};
   var liveRequirements={};
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
   var $=function(s){return document.querySelector(s)};
@@ -281,6 +282,7 @@ blockquote{margin:6px 0 0;padding:8px 10px;border-left:2px solid var(--line);col
   function seedRM(){
     return {
       id:'rm', progress:20, reqDone:false, protoLocked:false,
+      links:Object.assign({},SHARED_RM_LINKS),
       project:{name:'Reporting Manager', pm:'Jen Mohan', sprint:'Sprint 4 · Oct 5 to Oct 23, 2026', jira:'SCRUM'},
       stakeholders:[
         {name:'Jen Mohan', role:'admin'},{name:'Dev lead', role:'dev'},{name:'Data lead', role:'dev'},{name:'Sales lead', role:'business'},{name:'Client manager', role:'business'}
@@ -509,7 +511,13 @@ blockquote{margin:6px 0 0;padding:8px 10px;border-left:2px solid var(--line);col
     save(); renderMonitor();
     return it.n8n;
   }
-  G=load(); S=G.projects[G.current];
+  G=load();
+  if(G.projects.rm){
+    var savedLinks=G.projects.rm.links||{};
+    Object.keys(SHARED_RM_LINKS).forEach(function(k){ if(!Object.prototype.hasOwnProperty.call(savedLinks,k)) savedLinks[k]=SHARED_RM_LINKS[k]; });
+    G.projects.rm.links=savedLinks;
+  }
+  S=G.projects[G.current];
 
   var can={
     n8n:function(){return N8nVisibility.canCall(G.persona)},
